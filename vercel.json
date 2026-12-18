@@ -1,1 +1,1 @@
-{"buildCommand":"npm run build","outputDirectory":"dist","framework":null}
+{"framework":"vite","buildCommand":"npm run build","outputDirectory":"dist","rewrites":[{"source":"/physics-1-algebra-based/revision-notes/:path*","destination":"/index.html"}]}
