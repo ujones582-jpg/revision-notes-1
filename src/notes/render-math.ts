@@ -4,6 +4,21 @@ import katex from 'katex';
 // KaTeX otherwise faithfully renders the extra, empty subscript level.
 export function normalizeLatex(source: string): string {
   let s = source;
+  // Match the College Board vector arrow and lowercase axis components.
+  // The source importer occasionally mistook arrows for hats, bars or dots.
+  const corrections: [string, string][] = [
+    [String.raw`\widehat{\overline{{F}}}_{\overline{{{S}}}}`, String.raw`\vec{F}_{s}`],
+    [String.raw`\Delta{\ddot{x}}`, String.raw`\Delta\vec{x}`],
+    [String.raw`\Delta{\tilde{\vec{x}}}`, String.raw`\Delta\vec{x}`],
+    [String.raw`V_{_{X0}}`, 'v_{x0}'],
+    [String.raw`V_{_{X}0}`, 'v_{x0}'],
+    [String.raw`V_{_{X}}`, 'v_x'],
+    [String.raw`a_{_{X}}`, 'a_x'],
+    [String.raw`V_{X0}`, 'v_{x0}'],
+    [String.raw`V_{X}`, 'v_x'],
+    [String.raw`a_{X}`, 'a_x'],
+  ];
+  for (const [from, to] of corrections) s = s.split(from).join(to);
   let at = s.indexOf('_{_{');
   while (at !== -1) {
     let depth = 1, end = at + 4;
