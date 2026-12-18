@@ -154,3 +154,7 @@
   .revision-part-line { padding-inline-start: .6rem; }
   .revision-prose ul { padding-inline-start: 1.17em; }
 }
+
+/* KaTeX supplies the glyphs and vector accents for display equations. */
+.revision-display-equation .katex-display { margin: 0; }
+.revision-display-equation .katex-display > .katex { text-align: center; }

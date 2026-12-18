@@ -1,3 +1,5 @@
+import 'katex/dist/katex.min.css';
+import { renderRevisionMath } from './render-math';
 import { Fragment, type ReactNode } from 'react';
 
 type Image = {src: string; alt: string; width: number; height: number; displayWidth?: number};
@@ -34,7 +36,7 @@ function InlineText({block}: {block: Text}) {
     if ('src' in part) return <NoteImage key={i} image={part} inline />;
     if ('latex' in part) return <span key={i} className="revision-inline-math"
       data-equation-category={part.category}
-      dangerouslySetInnerHTML={{__html: part.mathml}} />;
+      dangerouslySetInnerHTML={{__html: renderRevisionMath(part.mathml, part.latex)}} />;
     return <span key={i} dangerouslySetInnerHTML={safeText(part.html)} />;
   })}</>;
 }
@@ -91,13 +93,13 @@ function renderBlocks(blocks: Block[], figureNumbers: Map<Block, number>): React
       rendered.push(<ol className="revision-choices" aria-label="Answer choices" key={key}>
         {block.options.map(option => <li key={option.label}>
           <b>({option.label})</b>
-          <span className="revision-choice-math" dangerouslySetInnerHTML={{__html: option.mathml}} />
+          <span className="revision-choice-math" dangerouslySetInnerHTML={{__html: renderRevisionMath(option.mathml)}} />
         </li>)}
       </ol>);
     } else if (block.type === 'equation') {
       const category = block.category;
       rendered.push(<div className={`revision-display-equation${category ? ` revision-equation--${category}` : ' revision-equation--plain'}`}
-        data-equation-category={category} key={key} dangerouslySetInnerHTML={{__html: block.mathml}} />);
+        data-equation-category={category} key={key} dangerouslySetInnerHTML={{__html: renderRevisionMath(block.mathml, block.latex, true)}} />);
     } else if (block.type === 'figure') {
       const captions: Text[] = [];
       while (blocks[i + 1]?.type === 'caption') captions.push(blocks[++i] as Text);
